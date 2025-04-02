@@ -1,0 +1,4 @@
+{"level":"info","ts":"2025-03-21T20:11:03.124Z","msg":"started","ctx":{"port":8080}}
+{"level":"warn","ts":"2025-03-21T20:12:09.004Z","msg":"cache miss","ctx":{"key":"user:1"}}
+{"level":"error","ts":"2025-03-21T20:13:55.551Z","msg":"failed","ctx":{"code":"E1"}}
+
