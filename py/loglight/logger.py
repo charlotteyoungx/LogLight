@@ -14,16 +14,17 @@ def _ts() -> str:
 
 
 class Logger:
-    def __init__(self, level: str = "info", stream = sys.stdout) -> None:
+    def __init__(self, level: str = "info", stream = sys.stdout, redact_keys: Optional[list[str]] = None) -> None:
         self.level = level
         self.stream = stream
+        self.redact_keys = set(redact_keys or [])
 
     def _emit(self, level: str, msg: str, ctx: Optional[Dict[str, Any]] = None) -> None:
         if LEVELS[level] < LEVELS.get(self.level, 20):
             return
         payload = {"level": level, "ts": _ts(), "msg": msg}
         if ctx:
-            payload["ctx"] = ctx
+            payload["ctx"] = {k: ("[REDACTED]" if k in self.redact_keys else v) for k, v in ctx.items()}
         self.stream.write(json.dumps(payload) + "\n")
         self.stream.flush()
 
@@ -42,4 +43,3 @@ class Logger:
 
 def get_logger(level: str = "info") -> Logger:
     return Logger(level)
-
