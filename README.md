@@ -20,5 +20,18 @@ Planned features:
 - Redaction of sensitive keys
 - Optional timestamps normalization
 
-License: MIT
+Quickstart (Python):
+```
+from loglight import get_logger
+log = get_logger("info")
+log.info("hello", {"user":"u1"})
+```
 
+Quickstart (Node.js):
+```
+const { Logger } = require('./js/loglight');
+const log = new Logger('info');
+log.info('hello', { user: 'u1' });
+```
+
+License: MIT
